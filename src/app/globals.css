@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0f1411;
+  --color-card: #172019;
+  --color-card2: #1e2a22;
+  --color-line: #2a382f;
+  --color-ink: #ede7d7;
+  --color-mute: #98a69b;
+  --color-gold: #d8ad57;
+  --color-gold-dim: #a98535;
+  --color-leaf: #82b37c;
+  --color-ember: #e07a50;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-cinzel);
+}
+
+html {
+  color-scheme: dark;
+  background: var(--color-bg);
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -200px, #22301f 0%, transparent 70%),
+    var(--color-bg);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-card p-4;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold px-4 py-3 font-semibold text-bg transition active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-card2 px-4 py-3 font-medium text-ink transition active:scale-[0.98] disabled:opacity-50;
+  }
+  .btn-sm {
+    @apply px-3 py-2 text-sm;
+  }
+  .input {
+    @apply w-full rounded-xl border border-line bg-bg px-3 py-3 text-base text-ink outline-none placeholder:text-mute/60 focus:border-gold;
+  }
+  .label {
+    @apply mb-1 block text-sm font-medium text-mute;
+  }
+  .h2 {
+    @apply font-display text-lg font-semibold tracking-wide text-gold;
+  }
+}
